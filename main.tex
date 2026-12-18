@@ -1,0 +1,651 @@
+% Compile twice with pdfLaTeX. The figure and bibliography are included.
+\documentclass[11pt,leqno]{amsart}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharpness of the twelve-critical-point bound for the planar Keplerian distance},
+  pdfauthor={Jingrui Duan},
+  pdfsubject={Celestial mechanics and the geometry of common normals},
+  pdfkeywords={Keplerian distance, ellipses, common focus, critical points, common normals}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\DOI}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\quarter}{\tfrac14}
+\definecolor{orbitone}{HTML}{145282}
+\definecolor{orbittwo}{HTML}{A54219}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\title[Sharpness of the planar Keplerian distance bound]{Sharpness of the twelve-critical-point bound for the planar Keplerian distance}
+\author{Jingrui Duan}
+\date{}
+\subjclass[2020]{70F15}
+\keywords{Keplerian distance, critical points, common normals, coplanar ellipses}
+\begin{document}
+\begin{abstract}
+We exhibit two coplanar ellipses with a common focus for which the squared
+distance has exactly twelve critical points. This attains the upper bound
+of Gronchi, Ba\`u and Grassi (2023), whose numerical experiments suggested
+a maximum of ten. Two critical points are transverse
+intersections. For the other ten, we fix a tangent direction and
+compare the positions of the normal lines to the two ellipses.
+Seven rational test slopes give ten sign changes, all verifiable
+by integer arithmetic. We also give an elementary proof of the
+known upper bound. By counting multiplicities we show that every
+configuration attaining twelve has only nondegenerate critical
+points. Our example has three minima, three maxima and six saddles.
+These counts persist on an open set of configurations.
+\end{abstract}
+\maketitle
+
+\section{Introduction and previous results}
+
+Let $E_1,E_2$ be ellipses in the same Euclidean plane with a common
+focus $O$. The squared Keplerian distance is the function
+\[
+ D\colon E_1\times E_2\longrightarrow\R,\qquad D(P,Q)=|P-Q|^2.
+\]
+We count critical points as ordered pairs $(P,Q)$, including $(P,P)$
+at each intersection. Distinct pairs may give the same distance.
+We call a critical point \emph{nondegenerate} if the matrix of
+second derivatives in local coordinates has nonzero determinant.
+
+Gronchi, Ba\`u and Grassi \cite[Section~7, equation~(41)]{GBG}
+obtained the planar upper bound of twelve for finite critical sets.
+Their trigonometric equation of generic degree five gives a bound
+of ten pairs at positive distance, with at most two additional
+pairs at intersections. Their numerical tests led them to suggest
+ten as the maximum even when intersections are included.
+
+Write $a_i,e_i,w_i$ for the semimajor axis, eccentricity and unit
+vector pointing toward periapsis from $O$. For a circle any $w_i$
+will do.
+
+\begin{theorem}[Sharpness]\label{thm:main}
+For the coplanar ellipses with a common focus and parameters
+\begin{equation}\label{eq:data}
+\begin{array}{c|ccc}
+ &a_i&e_i&w_i\\ \hline
+ E_1&1&195/197&(1,0)\\
+ E_2&41/25&4/5&(20/29,21/29)
+\end{array}
+\end{equation}
+the function $D$ has exactly twelve critical points. Two are
+transverse intersections and ten have positive distance. All twelve
+are nondegenerate, with three local minima, three local maxima and
+six saddles. The same conclusions hold for all sufficiently close
+coplanar configurations with a common focus.
+\end{theorem}
+
+Section~\ref{sec:attain} proves sharpness. The alternative proof of the bound
+in Section~\ref{sec:count} counts multiplicities, which we use in
+Section~\ref{sec:types} to classify the critical points.
+For the spatial problem see \cite[Problem~8]{ACS} and \cite{G02,G05,GBG,KV}.
+
+\section{An explicit configuration attaining twelve}\label{sec:attain}
+
+Put $O$ at the origin. For one ellipse drop the subscript and set
+$c=ae$, $b=a\sqrt{1-e^2}$, where $a>0$ and $0\le e<1$. In the
+orthonormal frame $(w,w^\perp)$, with $w^\perp$ the positive
+quarter-turn of $w$, the point and tangent vector are
+\begin{equation}\label{eq:param}
+ P(u)=(a\cos u-c,b\sin u),\qquad P'(u)=(-a\sin u,b\cos u).
+\end{equation}
+This parametrizes the ellipse once for $0\le u<2\pi$ and the
+velocity never vanishes. Differentiating $D$ in the two angles
+gives the conditions
+\begin{equation}\label{eq:critical}
+ (P-Q)\cdot P'(u)=(P-Q)\cdot Q'(v)=0 .
+\end{equation}
+Thus a critical pair is either an intersection or a pair of points
+with the same normal line. These alternatives overlap precisely at
+tangential intersections. We call $(P,Q)$ a
+\emph{common normal pair} if the two normal lines agree. A single
+line can give more than one such pair.
+
+\subsection{Intersections}
+We recall the polar argument for the intersection bound
+(cf.\ \cite{GT}). Each ray in a unit direction $n$ meets the
+ellipse once, at $\rho n$. By \eqref{eq:param},
+$\rho^2=(a-c\cos u)^2$ and $\rho\,w\cdot n=a\cos u-c$. Eliminating
+$\cos u$ gives
+\[
+ \rho=\frac{p}{1+e\,w\cdot n},\qquad p=a(1-e^2).
+\]
+The denominator is positive. Equating radii gives
+\begin{equation}\label{eq:line}
+ (p_1e_2 w_2-p_2e_1 w_1)\cdot n=p_2-p_1.
+\end{equation}
+If the vector on the left is nonzero, the solutions are where a
+line meets the unit circle. If it vanishes, there is no solution
+unless the radii agree in every direction. Thus distinct ellipses
+have at most two intersections.
+If there are two, both are transverse. Indeed, letting $n$ run around
+the unit circle at unit speed, the numerator of $\rho_1-\rho_2$
+has simple zeros where the line cuts the circle. Thus
+$\rho_1'\ne\rho_2'$ there. The two tangents $\rho_i'n+\rho_i n'$
+cannot be parallel.
+
+For \eqref{eq:data} the semiminor axes are $28/197$ and $123/125$,
+and the focal distances from the centers are $195/197$ and $164/125$.
+On the ray $n=(1,0)$ we have
+$\rho_1=2/197<41/125=a_2-c_2\le\rho_2$. On the opposite ray,
+\[
+ \rho_1=\frac{392}{197}>1.9,\qquad
+ \rho_2=\frac{369/625}{1-(4/5)(20/29)}<1.4 .
+\]
+Thus $\rho_1-\rho_2$ has a zero on each open semicircle.
+By \eqref{eq:line} there are exactly two intersections and both
+are transverse.
+
+\subsection{Comparing four normal lines}
+Fix a nonzero tangent direction $T$. The normal line at a contact
+point $P$ with tangent parallel to $T$ is the set of points $Z$ with
+$T\cdot Z=-h$, where $h=-T\cdot P$. Using the same $T$ and origin
+for both ellipses makes equality of their two $h$ values equivalent
+to equality of the lines.
+
+Write $X=T\cdot w$, $Y=T\cdot w^\perp$, and
+$S=b^2X^2+a^2Y^2>0$. Parallelism of $P'(u)$ and $T$ says
+$bX\cos u+aY\sin u=0$. There are exactly two points of contact,
+labeled by $\sigma=\pm1$, with
+\begin{equation}\label{eq:contact}
+ (\cos u,\sin u)=\sigma\,\frac{(-aY,bX)}{\sqrt S}.
+\end{equation}
+Substituting in $h$ and using $a^2-b^2=c^2$ gives
+\begin{equation}\label{eq:h}
+ h_\sigma=cX+\sigma\frac{c^2XY}{\sqrt S}
+         =cX\left(1+\sigma\frac{cY}{\sqrt S}\right).
+\end{equation}
+The signs label distinct points even if $h_+=h_-$. The factor
+in parentheses is strictly positive since
+$S=c^2Y^2+b^2|T|^2$.
+
+Write $A_\sigma$ and $B_\tau$ for \eqref{eq:h} on $E_1$ and $E_2$,
+respectively. The four differences $A_\sigma-B_\tau$ give all the
+possible matches. Each match determines a common normal pair and
+each such pair has a unique unoriented tangent direction. Distinct
+matches at the same direction give distinct pairs.
+
+\subsection{Ten pairs at positive distance}
+For the example take $T=(1,m)$ in the coordinates of
+\eqref{eq:data}. In the two local frames its components are
+\[
+ (X_1,Y_1)=(1,m),\qquad
+ (X_2,Y_2)=\big((20+21m)/29,(20m-21)/29\big).
+\]
+Write $U_i=c_iX_i$ and $r_i=c_iY_i/\sqrt{S_i}$. Then
+$A_\pm=U_1(1\pm r_1)$ and $B_\pm=U_2(1\pm r_2)$ by
+\eqref{eq:h}, with
+\begin{equation}\label{eq:values}
+\begin{aligned}
+ U_1&=\frac{195}{197},&
+ r_1&=\frac{195m}{\sqrt{28^2+(197m)^2}},\\
+ U_2&=\frac{164(20+21m)}{3625},&
+ r_2&=\frac{4(20m-21)}
+ {\sqrt{9(20+21m)^2+25(20m-21)^2}}.
+\end{aligned}
+\end{equation}
+
+\begin{figure}[!hb]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,font=\small]
+ \begin{scope}[scale=1.81]
+  \draw[orbitone,line width=.95pt] (-.989847716,0) ellipse (1 and .142131980);
+  \begin{scope}[rotate=46.397181]
+   \draw[orbittwo,line width=.95pt] (-1.312,0) ellipse (1.64 and .984);
+  \end{scope}
+  \coordinate (P) at (-1.97522311,.02421894);
+  \coordinate (Q) at (-.43277901,-1.85241361);
+  \draw[line width=.85pt] (P)--(Q);
+  \foreach \pt/\sign in {P/1,Q/-1}{
+   \begin{scope}[shift={(\pt)},rotate=39.41751]
+    \draw[densely dashed] (-.41,0)--(.41,0);
+    \draw[thin] (.075*\sign,0)--(.075*\sign,-.075*\sign)--(0,-.075*\sign);
+   \end{scope}
+   \fill (\pt) circle (1.4pt);
+  }
+  \node[above left,inner sep=2pt] at (P) {$P$};
+  \node[below right,inner sep=2pt] at (Q) {$Q$};
+  \draw[fill=white] (0,0) circle (1.5pt);
+  \node[above right,inner sep=1.8pt] at (0,0) {$O$};
+  \fill (-1.114999,.141014) circle (1.8pt);
+  \fill (-1.466652,-.124935) circle (1.8pt);
+  \node[orbitone,above] at (-.59,.13) {$E_1$};
+  \node[orbittwo,right] at (.31,-1.04) {$E_2$};
+ \end{scope}
+ % The graph uses values of 100(A_+ - B_-) from the explicit formulas.
+ \begin{scope}[shift={(1.98cm,-1.73cm)},x=6.0cm,y=.24cm]
+  \draw[->] (.055,0)--(1.19,0) node[right] {$m$};
+  \draw[->] (.055,-8.4)--(.055,8.5);
+  \node[above right] at (.061,7.15) {$100(A_+-B_-)$};
+  \foreach \y in {-5,0,5}{
+   \draw[thin] (.044,\y)--(.065,\y);
+   \node[left] at (.044,\y) {$\y$};
+  }
+  \draw[orbitone,line width=1pt] plot coordinates {
+       (0.11,-7.75771) (0.12,-5.63432) (0.13,-3.81283) (0.14,-2.26419)
+       (0.15,-0.96006) (0.16,0.12649) (0.17,1.02050) (0.18,1.74492)
+       (0.19,2.32057) (0.20,2.76615) (0.21,3.09839) (0.22,3.33217)
+       (0.23,3.48070) (0.24,3.55567) (0.25,3.56744) (0.26,3.52514)
+       (0.27,3.43688) (0.28,3.30979) (0.29,3.15021) (0.30,2.96372)
+       (0.31,2.75530) (0.32,2.52934) (0.33,2.28974) (0.34,2.03995)
+       (0.35,1.78307) (0.36,1.52180) (0.37,1.25859) (0.38,0.99559)
+       (0.39,0.73471) (0.40,0.47765) (0.41,0.22592) (0.42,-0.01916)
+       (0.43,-0.25642) (0.44,-0.48481) (0.45,-0.70344) (0.46,-0.91152)
+       (0.47,-1.10837) (0.48,-1.29340) (0.49,-1.46612) (0.50,-1.62611)
+       (0.51,-1.77302) (0.52,-1.90659) (0.53,-2.02660) (0.54,-2.13289)
+       (0.55,-2.22537) (0.56,-2.30398) (0.57,-2.36871) (0.58,-2.41959)
+       (0.59,-2.45671) (0.60,-2.48015) (0.61,-2.49007) (0.62,-2.48662)
+       (0.63,-2.47001) (0.64,-2.44045) (0.65,-2.39818) (0.66,-2.34347)
+       (0.67,-2.27659) (0.68,-2.19784) (0.69,-2.10754) (0.70,-2.00601)
+       (0.71,-1.89357) (0.72,-1.77059) (0.73,-1.63741) (0.74,-1.49438)
+       (0.75,-1.34189) (0.76,-1.18030) (0.77,-1.00999) (0.78,-0.83133)
+       (0.79,-0.64469) (0.80,-0.45047) (0.81,-0.24904) (0.82,-0.04076)
+       (0.83,0.17397) (0.84,0.39479) (0.85,0.62134) (0.86,0.85324)
+       (0.87,1.09014) (0.88,1.33169) (0.89,1.57754) (0.90,1.82734)
+       (0.91,2.08076) (0.92,2.33748) (0.93,2.59716) (0.94,2.85951)
+       (0.95,3.12421) (0.96,3.39096) (0.97,3.65947) (0.98,3.92947)
+       (0.99,4.20068) (1.00,4.47284) (1.01,4.74568) (1.02,5.01896)
+       (1.03,5.29245) (1.04,5.56591) (1.05,5.83911) (1.06,6.11185)
+       (1.07,6.38392) (1.08,6.65511) (1.09,6.92525)
+  };
+  \foreach \x/\y/\lab in {.25/3.56744/{1/4},.60/-2.48015/{3/5},1.05/5.83911/{21/20}}{
+   \draw[thin,densely dotted,black!55] (\x,-7.9)--(\x,0);
+   \draw[thin,dashed] (\x,0)--(\x,\y);
+   \fill (\x,\y) circle [radius=1.55pt];
+   \node[below] at (\x,-7.9) {$\lab$};
+  }
+ \end{scope}
+\end{tikzpicture}
+\caption{Left, the ellipses in \eqref{eq:data}, their intersections
+and one common normal segment. The dashed lines are tangents.
+Right, part of the graph for the $(+,-)$ choice. The rightmost zero
+shown, at $m\simeq0.822$, gives the segment on the left. The marked values are among the tests in Table~\ref{tab:signs}.}
+\label{fig:example}
+\end{figure}
+
+\begin{table}[htb]
+\caption{Signs at seven slopes. The last column counts changes
+between successive entries in the row.}
+\label{tab:signs}
+\centering
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lcccccccr@{}}
+\toprule
+$m$ & $-1$ & $-1/2$ & $0$ & $1/4$ & $3/5$ & $21/20$ & $10$ & Changes\\
+\midrule
+$A_+-B_+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $-$ & 3\\
+$A_+-B_-$ & $+$ & $-$ & $-$ & $+$ & $-$ & $+$ & $-$ & 5\\
+$A_--B_+$ & $+$ & $+$ & $+$ & $-$ & $-$ & $-$ & $-$ & 1\\
+$A_--B_-$ & $+$ & $+$ & $-$ & $-$ & $-$ & $-$ & $-$ & 1\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Each sign change in Table~\ref{tab:signs} gives a zero of the
+corresponding continuous difference in the open interval between
+the two test slopes. The second row, for instance, gives a zero in each interval
+\[
+ (-1,-\half),\quad (0,\quarter),\quad
+ (\quarter,\tfrac35),\quad (\tfrac35,\tfrac{21}{20}),\quad
+ (\tfrac{21}{20},10).
+\]
+Figure~\ref{fig:example} illustrates the three middle changes.
+Within one row the intervals are disjoint. Across rows, even a
+shared zero would give distinct pairs by \eqref{eq:contact}.
+The table therefore gives at least $3+5+1+1=10$ common normal
+pairs. None is an intersection, by transversality. Adding the
+two intersections gives at least twelve critical points.
+
+\begin{table}[htb]
+\caption{Arithmetic for the five interior slopes. For $r_i=N/\sqrt M$
+the entry $(N,M,k)$ records $k^2<M<(k+1)^2$. A lone zero means
+$r_i=0$. All terminating decimals denote exact rationals.}
+\label{tab:bounds}
+\centering
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+$m$ & Interval or value for $U_2$ & $r_1$ & $r_2$\\
+\midrule
+$-1/2$ & $(0.42,0.43)$ & $(-195,41945,204)$ & $(-248,99349,315)$\\
+$0$ & $(0.90,0.91)$ & $0$ & $(-28,1625,40)$\\
+$1/4$ & $(1.14,1.15)$ & $(195,51353,226)$ & $(-256,194209,440)$\\
+$3/5$ & $(1.47,1.48)$ & $(585,368881,607)$ & $(-60,32194,179)$\\
+$21/20$ & $1.9024$ & $(585,355681,596)$ & $0$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Verification of the signs}
+Equation~\eqref{eq:values} gives
+$0.989<U_1<0.990$, $|r_1|\le195/197$ and $|r_2|\le4/5$.
+In particular $0<A_\pm<2$. At $m=-1$ both $B$ values are negative,
+and at $m=10$ both are at least $U_2/5>2$. These are the two
+outside columns of Table~\ref{tab:signs}.
+
+For the other columns, substitution in \eqref{eq:values} gives
+Table~\ref{tab:bounds}. Bounding each radical between the indicated
+consecutive integers gives the following comparisons, where the intervening
+rational bounds allow each side to be checked separately.
+\[
+\begin{array}{rl}
+ m=-1/2 & A_+<0.06<B_+<B_-<1<A_-,\\
+ m=0 & B_+<0.5<A_+=A_-<1<B_-,\\
+ m=1/4 & A_-<0.2<B_+<B_-<1.83<A_+,\\
+ m=3/5 & A_-<0.1<B_+<1.1<A_+<1.95<B_-,\\
+ m=21/20 & A_-<1<B_+=B_-<1.91<A_+ .
+\end{array}
+\]
+In particular the two close comparisons between $A_+$ and $B_-$
+follow at $m=1/4$ from
+\[
+ A_+>0.989(1+195/227)>1.83>1.15(1+256/440)>B_- ,
+\]
+and at $m=3/5$ from
+\[
+ A_+<0.990(1+585/607)<1.95<1.47(1+60/180)<B_- .
+\]
+This proves Table~\ref{tab:signs} and completes the lower bound.
+All the strict signs, including the two comparisons of radii, persist
+under small changes of the elements.
+
+For distinct ellipses with at least one noncircular orbit, the
+critical set is finite \cite{ACS,G05}. The planar bound
+of \cite[Section~7]{GBG} therefore gives exactly twelve critical
+points in \eqref{eq:data} and throughout a neighborhood of these
+data. In particular, twelve is the largest finite count in the plane.
+
+\section{An elementary proof of the planar upper bound}\label{sec:count}
+
+To classify the twelve points, we need to know that the zeros
+forced by Table~\ref{tab:signs} are simple. We obtain this fact
+by tracking multiplicities in a direct proof of the bound
+of Gronchi, Ba\`u and Grassi \cite{GBG}.
+
+\subsection{A polynomial of degree at most ten}
+For general conics, Thomas \cite{Thomas} describes a polynomial
+of degree at most twelve for the common normals. Here the common focus yields a
+cancellation that can be seen directly in the product of the four
+differences.
+
+Take $T=(1,m)$, so $X_i,Y_i$ are affine functions of $m$ and
+$W=X_i^2+Y_i^2=1+m^2$. Put
+\[
+ U_i=c_iX_i,\qquad K_i=U_i c_iY_i,\qquad V_i=K_i/\sqrt{S_i},
+ \qquad d=U_1-U_2.
+\]
+Then $A_\sigma=U_1+\sigma V_1$ and $B_\tau=U_2+\tau V_2$.
+Pairing opposite signs gives
+\begin{align*}
+ F(m)&=\prod_{\sigma,\tau=\pm1}(A_\sigma-B_\tau)\\
+ &=\big[d^2-(V_1-V_2)^2\big]\big[d^2-(V_1+V_2)^2\big]\\
+ &=(d^2-V_1^2-V_2^2)^2-4V_1^2V_2^2 .
+\end{align*}
+Clearing denominators gives the polynomial
+\begin{equation}\label{eq:H}
+ H=S_1^2 S_2^2 F
+  =(S_1S_2d^2-S_2K_1^2-S_1K_2^2)^2-4S_1S_2K_1^2K_2^2 .
+\end{equation}
+Its degree is at most twelve, since $S_i,K_i$ have degree at most
+two and $d$ has degree at most one.
+
+The key is that the same $U_i$ occurs in the translation term and
+in $K_i$. Indeed,
+\[
+ K_i^2=U_i^2(S_i-b_i^2 W).
+\]
+Substitute this identity in \eqref{eq:H}. Every term that uses
+$-b_i^2 W$ is divisible by $W$. The remaining terms sum to
+\[
+ S_1^2 S_2^2\big[(d^2-U_1^2-U_2^2)^2-4U_1^2U_2^2\big]=0
+\]
+because $d=U_1-U_2$. Consequently
+\begin{equation}\label{eq:G}
+ G=H/W=\frac{S_1^2 S_2^2}{1+m^2}
+       \prod_{\sigma,\tau=\pm1}(A_\sigma-B_\tau)
+\end{equation}
+is a polynomial of degree at most ten. Its real zeros are exactly the
+finite slopes giving a common normal pair.
+
+\subsection{Counting pairs with repeated slopes}
+\begin{lemma}\label{lem:count}
+Let $E_1,E_2$ be distinct coplanar ellipses with a common focus,
+at least one of them noncircular. There are at most ten common
+normal pairs. If there are ten, every zero of each difference
+$A_\sigma-B_\tau$ is simple in any coordinates in which the
+corresponding slope is finite.
+\end{lemma}
+
+\begin{proof}
+First we exhibit a direction with no match. If $c_1w_1,c_2w_2$
+are linearly independent, take $T$ perpendicular to $w_1$.
+Then both $A$ values vanish and neither $B$ value vanishes by
+\eqref{eq:h}. Otherwise choose $T$ along the common axis, assigning
+that axis also to any circle. The two values for each ellipse now
+coincide with $c_i w_i\cdot T$. This gives no match unless
+$c_1w_1=c_2w_2$.
+
+In that last case $c_1=c_2=c>0$ and $w_1=w_2$, but $b_1\ne b_2$.
+Take $T$ oblique to the axes, with $XY\ne0$. The two sets of values
+have the same midpoint $cX$ and different half-widths
+$|c^2XY|/\sqrt{c^2Y^2+b_i^2|T|^2}$. They are disjoint.
+
+Choose the direction just found as vertical. Then no match is
+omitted by the slope coordinate. Nearby directions still have no
+match, by continuity of \eqref{eq:h} in nonzero $T$ (rescaling $T$
+does not affect matching). Hence $G$ is not identically zero.
+
+If $k$ differences vanish at $m_0$, divide each of these factors in
+\eqref{eq:G} by $m-m_0$. Each quotient has a finite limit, namely
+the corresponding derivative, since $S_i>0$. Thus $G/(m-m_0)^k$
+stays bounded and $m_0$ is a root of multiplicity at least $k$.
+If any such derivative vanishes, this quotient tends to zero and
+the multiplicity is at least $k+1$. Summing multiplicities proves
+the bound and the derivative assertion in the chosen coordinates.
+
+Simplicity is independent of the axes. Rotating the axes through $\phi$ changes $m=\tan\theta$ to
+$\tan(\theta-\phi)$, with nonzero derivative wherever both are
+finite. Renormalizing $T$ multiplies the differences by a smooth
+nonzero factor and may interchange the labels.
+\end{proof}
+
+Together with the intersection bound from \eqref{eq:line}, the lemma
+recovers the upper bound of twelve.
+Equality requires two distinct intersections and ten common normal
+pairs. The intersections are transverse, so all ten pairs have
+positive distance. The two excluded cases give infinitely many critical
+pairs, along the diagonal for coincident ellipses and on every
+diameter for concentric circles.
+
+\section{Nondegeneracy and classification}\label{sec:types}
+
+\begin{proposition}\label{prop:equality}
+If two coplanar ellipses with a common focus have exactly twelve
+critical pairs, every critical point of $D$ is nondegenerate.
+\end{proposition}
+
+\begin{proof}
+By Section~\ref{sec:count} there are two transverse intersections.
+At either intersection the
+quadratic term of $D$ in angle increments $x,y$ is
+$|P'(u)x-Q'(v)y|^2$, which is positive definite by transversality.
+It remains to treat the ten common normal pairs.
+
+Work near one such pair and choose axes making its slope finite.
+Fix the labels $\sigma,\tau$ for the two contacts. Set
+$m=\tan\theta$ for $-\pi/2<\theta<\pi/2$ and
+$n=(-\sin\theta,\cos\theta)$. Let $P(\theta),Q(\theta)$ denote
+the selected contacts with this tangent direction. Define the
+signed separation
+\[
+ g(\theta)=n\cdot(P-Q).
+\]
+Primes now denote derivatives with respect to $\theta$. Since
+$P',Q'$ are orthogonal to $n$, we have
+\begin{equation}\label{eq:gp}
+ g'=n'\cdot(P-Q)=\frac{A_\sigma-B_\tau}{\sqrt{1+m^2}}.
+\end{equation}
+At a match $g'=0$, $P-Q=gn$ and $g\ne0$. Moreover $g''\ne0$
+by Lemma~\ref{lem:count} and $\dd m/\dd\theta=1+m^2$.
+The sign of $g''$ is positive for a change from $-$ to $+$ and
+negative for the reverse.
+
+To compute the contact velocities, use the unit tangent
+$(\cos\theta,\sin\theta)$ in \eqref{eq:contact}. Denote its local
+components by $X,Y$ and put $L=\sqrt{b^2X^2+a^2Y^2}$.
+In the local frame $n=(-Y,X)$, so
+\begin{equation}\label{eq:projection}
+ P=(-c,0)+\sigma\,\frac{(-a^2Y,b^2X)}{L},
+ \qquad n\cdot P=cY+\sigma L .
+\end{equation}
+In particular $n\cdot P$ has sign $\sigma$ since $L^2=c^2Y^2+b^2$.
+Using $X'=-Y$, $Y'=X$ gives $LL'=c^2XY$, whence
+\[
+ (Y/L)'=b^2X/L^3,\qquad (X/L)'=-a^2Y/L^3 .
+\]
+Consequently
+\begin{equation}\label{eq:vel}
+ P'=s n',\quad Q'=t n',\qquad
+ s=\sigma a_1^2 b_1^2/L_1^3,\quad t=\tau a_2^2 b_2^2/L_2^3 .
+\end{equation}
+Both velocities are nonzero. Differentiating \eqref{eq:gp} in its
+dot product form and using $n''=-n$ yields $g''=s-t-g$.
+
+At a match we may therefore use independent angle increments
+$x,y$ as local coordinates on the product. The linear displacement
+of $P-Q$ is $(sx-ty)n'$. Since $P''=s'n'-s n$ and similarly for $Q$,
+the quadratic displacement along $n$ is $(-sx^2+ty^2)/2$.
+It follows that the quadratic term of $D$ is
+\[
+ K(x,y)=(sx-ty)^2+g(-sx^2+ty^2).
+\]
+Its symmetric matrix has determinant
+\begin{equation}\label{eq:det}
+ J=(s^2-gs)(t^2+gt)-s^2t^2
+   =stg(s-t-g)=stg\,g''\ne0 .
+\end{equation}
+Thus the Hessian of $D$, twice the matrix of $K$, is nonsingular.
+\end{proof}
+
+\subsection{Classifying a common normal pair}
+If $J<0$ in \eqref{eq:det}, $K$ takes both signs and the pair is a saddle.
+If $J>0$, $K$ is definite and one direction decides its sign.
+For $\sigma=\tau$, one of $-gs,gt$ is positive. Moving just the
+corresponding endpoint gives $K>0$, hence a minimum.
+For $\sigma=-\tau$, \eqref{eq:projection} shows that $g$ has sign
+$\sigma$. Thus $-gs$ and $gt$ are both negative. Taking $sx=ty\ne0$
+gives $K<0$, hence a maximum.
+
+\subsection{Types in the example}
+For \eqref{eq:data}, there is exactly one root for each change in Table~\ref{tab:signs}
+and no other match, since all ten pairs have been counted.
+Use \eqref{eq:det} in increasing order of slope within each row.
+
+\smallskip\noindent
+\emph{Opposite signs.}
+In the $(+,-)$ row, $st<0$ and $g>0$. The five signs of $g''$
+are $-,+,-,+,-$, so the pairs are alternately maxima and saddles,
+starting and ending with a maximum. In the $(-,+)$ row, $st<0$,
+$g<0$ and $g''<0$, giving a saddle.
+
+\smallskip\noindent
+\emph{The $(+,+)$ row.}
+Here $st>0$. At the first two roots $m<0$, so $Y_1=\sin\theta<0$.
+By \eqref{eq:projection},
+\[
+ n\cdot P=c_1Y_1+\sqrt{b_1^2X_1^2+Y_1^2}
+       \le b_1+(1-c_1)|Y_1|<0.16 .
+\]
+On the other ellipse $L_2\le a_2$ gives
+\[
+ n\cdot Q=L_2+c_2Y_2=\frac{b_2^2}{L_2-c_2Y_2}
+       \ge \frac{b_2^2}{a_2+c_2}=a_2-c_2=0.328 .
+\]
+Hence $g<0$ at both roots. The signs of $g''$ are $-,+$, giving a
+minimum and a saddle. At $m=21/20$ the unit tangent is $w_2$, so
+$n\cdot Q=b_2<1$ but $n\cdot P\ge(1+c_1)21/29>1$. By
+\eqref{eq:gp}, $g$ increases from this slope to the third root.
+There $g>0$ and $g''<0$, giving another saddle.
+
+\smallskip\noindent
+\emph{The $(-,-)$ row.}
+At $m=0$ we have $n\cdot P=-b_1$ and
+$n\cdot Q=-21c_2/29-L_2<-0.9$, so $g>0$.
+At the sole root, to the left of zero, $g$ is even larger since
+$g'<0$ between the root and zero slope. Thus $st>0$, $g>0$ and
+$g''<0$, giving a saddle.
+
+Including the two intersections yields three minima, three maxima
+and six saddles, all nondegenerate by Proposition~\ref{prop:equality}.
+Within each sign change choose a closed interval around the root
+on which $g$ keeps its sign and the matching difference has opposite signs at
+the endpoints. These signs persist for nearby data by continuity.
+Each interval still gives a root of the same type, since the sign of
+$g''$ follows from the crossing. The two transverse intersections
+persist by Section~\ref{sec:attain}, exhausting the bound.
+This completes the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section*{Verification}
+Section~\ref{sec:attain} gives all the arithmetic for the count.
+The optional file \texttt{anc/check.py} checks both ray comparisons
+and both tables exactly using the Python standard library.
+
+\section*{Use of generative AI}
+Anthropic's Claude proposed the configuration \eqref{eq:data}
+and produced an initial proof and draft. OpenAI Codex developed
+the proof using tangent directions, including the nondegeneracy
+argument, and generated the verification code, figure and manuscript
+text.
+
+\begin{thebibliography}{9}
+\bibitem{ACS}
+A.~Albouy, H.~E. Cabral and A.~A. Santos,
+\DOI{10.1007/s10569-012-9431-1}{Some problems on the classical
+$n$-body problem},
+\emph{Celest. Mech. Dyn. Astron.} \textbf{113} (2012), 369--375.
+
+\bibitem{G02}
+G.~F. Gronchi,
+\DOI{10.1137/S1064827500374170}{On the stationary points of the
+squared distance between two ellipses with a common focus},
+\emph{SIAM J. Sci. Comput.} \textbf{24} (2002), 61--80.
+
+\bibitem{G05}
+G.~F. Gronchi,
+\DOI{10.1007/s10569-005-1623-5}{An algebraic method to compute
+the critical points of the distance function between two
+Keplerian orbits},
+\emph{Celest. Mech. Dyn. Astron.} \textbf{93} (2005), 295--329.
+
+\bibitem{GBG}
+G.~F. Gronchi, G.~Ba\`u and C.~Grassi,
+\DOI{10.1007/s10569-023-10161-4}{Revisiting the computation of
+the critical points of the Keplerian distance},
+\emph{Celest. Mech. Dyn. Astron.} \textbf{135} (2023), article 48.
+
+\bibitem{GT}
+G.~F. Gronchi and G.~Tommei,
+\DOI{10.3934/dcdsb.2007.7.755}{On the uncertainty of the minimal
+distance between two confocal Keplerian orbits},
+\emph{Discrete Contin. Dyn. Syst. B} \textbf{7} (2007), 755--778.
+
+\bibitem{KV}
+K.~V. Kholshevnikov and N.~N. Vassiliev,
+\DOI{10.1023/A:1008312521428}{On the distance function between
+two Keplerian elliptic orbits},
+\emph{Celest. Mech. Dyn. Astron.} \textbf{75} (1999), 75--83.
+
+\bibitem{Thomas}
+F.~Thomas,
+\DOI{10.2139/ssrn.7417056}{Direct construction of the degree-12
+polynomial equation for common normals of two conics},
+SSRN preprint 7417056 (2026).
+\end{thebibliography}
+\end{document}

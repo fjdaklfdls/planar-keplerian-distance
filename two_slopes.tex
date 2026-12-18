@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Twelve critical pairs by sign changes}}
+\definecolor{ink}{HTML}{174D67}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\step}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\par}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink} Twelve critical pairs by sign changes}\par
+Only two slopes require square-root estimates. Every decimal below is an exact fraction.
+
+In local axes write each ellipse as $P(u)=(a\cos u-c,b\sin u)$ with $c^2=a^2-b^2$.
+The first has $(a,b,c)=(1,28/197,195/197)$. The second has $(41/25,123/125,164/125)$
+and is rotated counterclockwise with cosine $20/29$ and sine $21/29$.
+Both have a focus at the origin. Differentiating $|P-Q|^2$ shows that a pair is critical
+if $P=Q$ or if $PQ$ is perpendicular to both tangents.
+
+\step{1. Count the two intersections}
+Let $w$ be the unit vector along each ellipse's local positive $x$-axis. In unit direction $n$ the radius is
+$\rho=(b^2/a)/(1+(c/a)w\cdot n)$, by eliminating $\cos u$ from
+$\rho=a-c\cos u$ and $\rho\,w\cdot n=a\cos u-c$.
+On the positive $x$-axis the radii satisfy $2/197<1189/3125$. On the negative axis
+they satisfy $392/197>10701/8125$. Equating radii gives a line cutting the unit circle,
+once on each semicircle. Both roots are simple, so the radial derivatives differ at each crossing
+and the intersections are transverse.
+
+\step{2. Match the normal lines}
+The direction $T=(1,m)$ has local components $(X,Y)$ equal to $(1,m)$ and
+$(20+21m,20m-21)/29$ respectively. Write $S=\sqrt{b^2X^2+a^2Y^2}$.
+At the two points with tangent parallel to $T$, we have
+$(\cos u,\sin u)=\pm(-aY,bX)/S$. The normal line is $x+my=T\cdot P$.
+Substitute to get $-T\cdot P=cX(1\pm cY/S)$. On the two ellipses these values are
+\[
+\begin{aligned}
+ A_\pm&=\frac{195}{197}(1\pm r),&
+ r&=\frac{195m}{\sqrt{28^2+(197m)^2}},\\
+ B_\pm&=U(1\pm s),\qquad U=\frac{164(20+21m)}{3625},&
+ s&=\frac{4(20m-21)}{\sqrt{9(20+21m)^2+25(20m-21)^2}}.
+\end{aligned}
+\]
+A zero of $A_\sigma-B_\tau$ means the normal lines coincide. Choose the two signs independently.
+
+\step{3. Check just two slopes with radicals}
+Square to check the middle columns. For the last column use $0.989<195/197<0.990$,
+$U(0.3)<1.19$ and $U(0.6)>1.47$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+$m$ & $r$ & $-s$ & Result\\
+\midrule
+$0.3$ & $585/\sqrt{427681}>0.89$ & $200/\sqrt{131669}<0.56$ &
+ $B_+<B_-<1.86<A_+$\\
+$0.6$ & $0.95<585/\sqrt{368881}<0.966$ & $60/\sqrt{32194}>1/3$ &
+ $1.91<A_+<1.95<B_-$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Now $0<A_\pm<2$ and $|s|\le4/5$. At $m=-1$ both $B$ values are negative.
+At $m=10$ both exceed $2$ since $U>10$. Two further comparisons finish the table.
+
+\textbf{Symmetry.} $A_+(-0.3)=390/197-A_+(0.3)<0.12<U(-0.3)/5\le B_\pm(-0.3)$.
+
+\textbf{Monotonicity.} $A_+$ increases, so $A_+(1.05)>1.91$. Here $s=0$ and $B_\pm=1.9024$.
+
+\step{4. Count sign changes, ignoring blank entries}
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccccccr@{}}
+\toprule
+$m$ & $-1$ & $-0.3$ & $0.3$ & $0.6$ & $1.05$ & $10$ & Changes\\
+\midrule
+$A_+-B_-$ & $+$ & $-$ & $+$ & $-$ & $+$ & $-$ & 5\\
+$A_+-B_+$ & $+$ & $-$ & $+$ & & & $-$ & 3\\
+$A_--B_+$ & $+$ & & & & & $-$ & 1\\
+$A_--B_-$ & $+$ & & & & & $-$ & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each change gives a root by continuity. Different slopes or different contact choices give
+distinct pairs. None is a transverse intersection. Hence there are at least
+$\mathbf{5+3+1+1+2=12}$ critical pairs, attaining the
+\href{https://doi.org/10.1007/s10569-023-10161-4}{planar bound of Gronchi, Ba\`u and Grassi (2023, Section 7, doi 10.1007/s10569-023-10161-4)}.
+\end{document}

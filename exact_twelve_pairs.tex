@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.83in,bottom=.85in,headheight=14pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact coordinates of the twelve critical pairs},pdfsubject={A direct check by differentiation and rational arithmetic}}
+\definecolor{ink}{HTML}{134C69}
+\definecolor{graytext}{HTML}{425A66}
+\makeatletter
+\def\ps@sheet{\def\@oddhead{\small\sffamily\color{graytext}Planar Keplerian distance\hfil Verification by hand}%
+\def\@oddfoot{\hfil\small\sffamily\color{graytext}\thepage\ / 3}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{sheet}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\head}[1]{{\color{ink}\LARGE\sffamily\bfseries #1\par}\smallskip}
+\newcommand{\subh}[1]{\par\medskip{\color{ink}\large\sffamily\bfseries #1}\par}
+\newcommand{\pair}[2]{\bigl(#1,#2\bigr)}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+\head{Exact coordinates of the twelve critical pairs}
+Each critical point of $D(P,Q)=|P-Q|^2$ is an ordered pair of points, one on each ellipse.
+We keep the numbering of the coordinate diagram. Every value on this sheet is exact.
+
+\subh{The ellipses in standard form}
+The common focus is $(0,0)$. The rotation $R$ takes local coordinates on the second ellipse
+to the original Cartesian axes. Write
+\[
+ R(\xi,\eta)=\left(\frac{20\xi-21\eta}{29},\frac{21\xi+20\eta}{29}\right),
+ \qquad
+ (\xi,\eta)=\left(\frac{20x+21y}{29},\frac{-21x+20y}{29}\right).
+\]
+\[
+ \boxed{\displaystyle E_1:\quad (x+195/197)^2+\frac{y^2}{(28/197)^2}=1}
+ \qquad
+ \boxed{\displaystyle E_2:\quad
+ \frac{(\xi+164/125)^2}{(41/25)^2}+\frac{\eta^2}{(123/125)^2}=1}
+\]
+For use below, put
+$b=28/197$, $c=195/197$, $A=41/25$, $B=123/125$ and $C=164/125$.
+
+\subh{Pairs 1 and 2 \enspace$\cdot$\enspace The intersections}
+For any real $t$ define the Cartesian point
+\[
+ \boxed{\displaystyle P(t)=
+ \left(\frac{2-392t^2}{197(1+t^2)},\frac{56t}{197(1+t^2)}\right).}
+\]
+The two intersection parameters are
+\[
+ t_1=\frac{-294000+\sqrt{2296076189841}}{1076903},
+ \qquad
+ t_2=\frac{-294000-\sqrt{2296076189841}}{1076903}.
+\]
+For $i=1,2$ the ordered pair is $\big(P(t_i),P(t_i)\big)$.
+
+\subh{Pairs 3 through 12 \enspace$\cdot$\enspace The common normals}
+The following expressions define a single polynomial $G$. Keeping the products unexpanded
+makes the arithmetic shorter.
+\[
+\begin{gathered}
+ d=1+t^2,\qquad \ell=1-t^2,\qquad h=2t,\qquad
+ X=\frac{-20h+21b\ell}{29},\qquad Y=\frac{21h+20b\ell}{29},\\
+ L=ch(d-c\ell)+CdX,\\
+ \boxed{G(t)=9(d+c\ell)L^2+16chY^2(L+CdX).}
+\end{gathered}
+\]
+For each index $i$ below, $t_i$ is the \textbf{unique real root} of $G(t)=0$ in the indicated
+open interval. The polynomial and the interval together specify an exact algebraic number.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Pair $i$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+Interval for $t_i$ & $(1/12,1/5)$ & $(1/5,1)$ & $(14,24)$ & $(0,1/12)$ & $(2,6)$\\
+\midrule
+Pair $i$ & $8$ & $9$ & $10$ & $11$ & $12$\\
+Interval for $t_i$ & $(6,7)$ & $(7,14)$ & $(24,70)$ & $(-1,0)$ & $(-5/3,-1)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For each such root evaluate the following expressions at $t=t_i$. Page 3 shows that $XY\ne0$.
+\[
+ z=\frac{L}{CdX},\qquad
+ \boxed{\displaystyle Q(t)=R\left(\frac{41}{20}z-\frac{164}{125},
+                 -\frac{369}{500}\frac{X}{Y}z\right).}
+\]
+The ordered pair is $\big(P(t_i),Q(t_i)\big)$. For example, the segment drawn in Figure~1
+of the manuscript is pair 9. Its parameter is the unique root in $(7,14)$.
+\newpage
+\head{Checking the coordinates by differentiation}
+Use the angle parametrizations
+\[
+ p(u)=(\cos u-c,b\sin u),\qquad q(v)=R(A\cos v-C,B\sin v).
+\]
+These satisfy the two ellipse equations. For $D=|p-q|^2$, ordinary differentiation gives
+\[
+ \boxed{ D_u=2(p-q)\cdot p'(u),\qquad D_v=-2(p-q)\cdot q'(v). }
+ \tag{1}
+\]
+Hence every intersection works. When $p\ne q$, both derivatives vanish exactly when the two
+tangents are parallel and $p-q$ is perpendicular to their common direction.
+
+Put $t=\tan(u/2)$. Then $\cos u=\ell/d$, $\sin u=h/d$ and $p(u)=P(t)$ from page 1.
+Only $u=\pi$ modulo $2\pi$ is omitted. We check it separately below.
+
+\subh{Checking the two intersections}
+For a point $(x,y)$ let $\rho=\sqrt{x^2+y^2}$. On $E_1$, expanding the squared norm gives
+$\rho=1-c\cos u=(d-c\ell)/d$, since $b^2=1-c^2$.
+The second ellipse has the equivalent equation
+\[
+ \rho+\frac45\xi=\frac{369}{625},\qquad \xi=\frac{20x+21y}{29}.
+\]
+Indeed, use $\rho^2=\xi^2+\eta^2$ and square to get the standard form on page 1.
+Conversely, on $E_2$ we have $\xi\le A-C$, so $369/625-4\xi/5>0$.
+Substituting $P(t)$ and clearing denominators gives
+\[
+ J(t)=3570625\left[d-c\ell+
+ \frac4{145}\big(20(\ell-cd)+21bh\big)-\frac{369}{625}d\right]
+ =1076903t^2+588000t-2051847 .
+\]
+Its two roots are exactly $t_1,t_2$. Taking $p=q=P(t_i)$ makes both terms in (1) zero.
+
+\subh{Pairs at positive distance}
+The tangent $T=(1+t^2)p'(u)=(-h,b\ell)$ has coordinates $(X,Y)$ in the rotated axes.
+Write $r=\cos v$, $s=\sin v$. Then $q'(v)=R(-As,Br)$. Direct multiplication gives
+$T\cdot p=ch(d-c\ell)/d$. Thus $T\cdot q=T\cdot p$ and $q'\parallel T$ say respectively
+\[
+ AXr+BYs=L/d,\qquad BXr+AYs=0. \tag{2}
+\]
+Multiply and subtract to eliminate $s$ or $r$. Since $A^2-B^2=C^2$, we get
+\[
+ dC^2XY\,r=AYL,\qquad dC^2XY\,s=-BXL .
+\]
+Squaring and adding, using $r^2+s^2=1$, $A/C=5/4$ and $B/C=3/4$, gives $H(t)=0$, where
+\[
+ H=(9X^2+25Y^2)L^2-16(CdXY)^2 .
+\]
+No division by $X$ or $Y$ has occurred. To factor $H$, use
+$X^2+Y^2=h^2+b^2\ell^2=(d-c\ell)(d+c\ell)$ and $L-CdX=ch(d-c\ell)$. This yields
+\[
+ H=9(X^2+Y^2)L^2+16Y^2(L-CdX)(L+CdX)=(d-c\ell)G.
+\]
+As $d-c\ell=(1-c)+(1+c)t^2>0$, every such critical pair requires $G(t)=0$.
+
+\textbf{The omitted point.}
+For $u=\pi$ use $(d,\ell,h)=(1,-1,0)$ in the same equations.
+The bracket defining $J$ becomes $(1+c)(1-80/145)-369/625>0$.
+Also $X=-21b/29\ne0$ and $G=9(1-c)(CX)^2>0$. Neither case gives a critical pair.
+\newpage
+\head{Checking the roots and both derivatives}
+The degree of $G$ is at most ten. Indeed, $d,\ell,X,Y$ have degree at most two,
+$h$ has degree one and $L$ has degree at most four. Ten sign changes will locate all the roots.
+
+\subh{A sign check using only integers}
+Set $W=16Y^2/(9X^2+25Y^2)$. At every test value below, $XY\ne0$.
+Substituting $L=CdXz$ into $H$ shows that $G$ has the sign of $z^2-W$.
+For a $+$ in the $G$ column, check $|z|>k$ and $k^2>W$ by cross multiplication.
+For a $-$, reverse both inequalities.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccrrr@{}}
+\toprule
+$t$ & $|z|$ & $k$ & $W$ & $\sgn J$ & $\sgn G$ & $\sgn(JG)$\\
+\midrule
+$-2$ & $54456529/56522846$ & $3/4$ & $18458888/34963513$ & $+$ & $+$ & $+$\\
+$-5/3$ & $2463833241/3319582384$ & $8/11$ & $70830499600/137302978969$ & $-$ & $+$ & $-$\\
+$-1$ & $12143/129232$ & $1/2$ & $784/1625$ & $-$ & $-$ & $+$\\
+$0$ & $1$ & $3/4$ & $6400/13969$ & $-$ & $+$ & $-$\\
+$1/12$ & $1797907/2350407$ & $7/9$ & $32172879424/50331856549$ & $-$ & $-$ & $+$\\
+$1/5$ & $12014413/14086288$ & $4/5$ & $1587600/2670721$ & $-$ & $+$ & $-$\\
+$1$ & $12143/129232$ & $1/2$ & $784/1625$ & $-$ & $-$ & $+$\\
+$2$ & $3092977/5443898$ & $3/5$ & $12280968/28785593$ & $+$ & $-$ & $-$\\
+$6$ & $284427/597698$ & $19/40$ & $536648/2378525$ & $+$ & $+$ & $+$\\
+$7$ & $79154927/192426448$ & $5/12$ & $8737936/49126961$ & $+$ & $-$ & $-$\\
+$14$ & $7736249/124732126$ & $1/20$ & $49928/32358625$ & $+$ & $+$ & $+$\\
+$24$ & $103788079/470703329$ & $1/4$ & $18113536/214215625$ & $+$ & $-$ & $-$\\
+$70$ & $1287544291/1980141166$ & $3/5$ & $5310681800/15810745933$ & $+$ & $+$ & $+$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For example, at $t=6$ we get $(d,\ell,h)=(37,-35,12)$ and
+$(X,Y)=(-2340,1036)/197$. The two checks for $k=19/40$ are
+\[
+ 40\cdot284427-19\cdot597698=20818>0,\qquad
+ 19^2\cdot2378525-40^2\cdot536648=10725>0.
+\]
+For a fractional input $t=p/q$ you can use $(q^2+p^2,q^2-p^2,2pq)$
+in place of $(d,\ell,h)$. This scales all three by $q^2$ and leaves $z$ and $W$ unchanged.
+
+\subh{Why every listed pair works}
+The table gives ten changes of sign for $G$ in the ten intervals on page 1. Thus $G$ has
+ten distinct roots. Its degree forces exactly one in each interval, all simple. The two roots
+of $J$ lie in $(-2,-5/3)$ and $(1,2)$, disjoint from those intervals.
+
+If $XY=0$ at a root $t_i$ of $G$, then $H=0$ forces $L=0$ since $X^2+Y^2>0$.
+Both terms of $H=(9X^2+25Y^2)L^2-16(CdXY)^2$ would be divisible by $(t-t_i)^2$.
+This contradicts simplicity, since $H=(d-c\ell)G$ and $d-c\ell>0$.
+So $XY\ne0$, and (2) has the unique solution
+\[
+ \boxed{\displaystyle r=\frac54 z,\qquad s=-\frac34\,\frac{X}{Y}z.}
+\]
+Now $z^2=W$ gives $r^2+s^2=1$. Thus $r,s$ are the cosine and sine of a real angle $v$,
+and $R(Ar-C,Bs)=Q(t_i)$ lies on $E_2$. To check the derivatives directly, substitute
+these $r,s$ into the left sides of (2). They become
+\[
+ \frac{5A-3B}{4}Xz=CXz=L/d,\qquad
+ \frac{5B-3A}{4}Xz=0.
+\]
+Both derivatives in (1) therefore vanish. Distinct $t$ give distinct first points because
+$t=\sin u/(1+\cos u)$. This proves there are exactly \textbf{twelve critical pairs}.
+\end{document}

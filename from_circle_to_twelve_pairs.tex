@@ -1,0 +1,823 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.9in,right=.9in,top=.92in,bottom=.91in,headheight=14pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From the unit circle to twelve critical pairs},pdfsubject={An illustrated hand proof for two ellipses with a common focus}}
+\definecolor{sea}{HTML}{125B7A}
+\definecolor{rust}{HTML}{A4421D}
+\definecolor{ink}{HTML}{172E40}
+\definecolor{muted}{HTML}{425969}
+\definecolor{faint}{HTML}{C0CED5}
+\definecolor{leaf}{HTML}{1C695D}
+\definecolor{wash}{HTML}{EDF5F6}
+\newcommand{\runhead}{The construction}
+\makeatletter
+\def\ps@guide{\def\@oddhead{\small\sffamily\color{muted}From the unit circle to twelve critical pairs\hfil\runhead}%
+\def\@oddfoot{\small\sffamily\color{muted}\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{guide}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .3pt minus .3pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\topic}[2]{\clearpage\renewcommand{\runhead}{#1}\pdfbookmark[1]{#2}{p\thepage}%
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\smallskip}
+\newcommand{\subh}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1\par}}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\captext}[1]{\par\begingroup\small\color{muted}#1\par\endgroup}
+\newcommand{\figstart}{\par\smallskip\begingroup\centering}
+\newcommand{\figend}{\par\endgroup\smallskip}
+\newcommand{\dotp}{\mathbin{\cdot}}
+\newcommand{\uv}{(u,v)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\tikzset{every picture/.style={line cap=round,line join=round},axis/.style={->,thin,draw=muted!75},
+one/.style={draw=sea,line width=1.1pt},two/.style={draw=rust,line width=1.1pt},
+tanline/.style={draw=muted,densely dashed,line width=.72pt},
+guide/.style={draw=muted!70,densely dotted},normal/.style={draw=leaf,line width=.95pt}}
+\begin{document}
+\color{ink}
+
+\thispagestyle{plain}
+\pdfbookmark[1]{The question}{start}
+{\sffamily\color{sea}\bfseries A proof you can check by hand\par}
+{\sffamily\bfseries\fontsize{24.88}{30}\selectfont From the unit circle to twelve critical pairs\par}
+\medskip
+Imagine sliding a point $P$ along the blue ellipse below and a point $Q$ along the orange
+one. The points can move independently. We want to count the positions where the
+\emph{squared distance}
+\[
+ D(P,Q)=(x_P-x_Q)^2+(y_P-y_Q)^2
+\]
+is stationary. Each such choice of \emph{both} endpoints is one \textbf{critical pair}.
+
+\figstart
+\begin{tikzpicture}[scale=2.32]
+ \draw[one] (-.989847716,0) ellipse (1 and .142131980);
+ \begin{scope}[rotate=46.397181]
+  \draw[two] (-1.312,0) ellipse (1.64 and .984);
+ \end{scope}
+ \coordinate (P) at (-1.97522311,.02421894);
+ \coordinate (Q) at (-.43277901,-1.85241361);
+ \draw[normal,line width=1.25pt] (P)--(Q);
+ \foreach \pt/\sg in {P/1,Q/-1}{
+  \begin{scope}[shift={(\pt)},rotate=39.41751]
+   \draw[tanline] (-.46,0)--(.46,0);
+   \draw[thin] (.115*\sg,0)--(.115*\sg,-.115*\sg)--(0,-.115*\sg);
+  \end{scope}
+  \fill (\pt) circle (1pt);
+ }
+ \node[above left,xshift=-1pt,yshift=2pt] at (P) {$P$};
+ \node[below right] at (Q) {$Q$};
+ \draw[fill=white] (0,0) circle (.95pt);
+ \node[above right] at (0,0) {$O$};
+ \fill (-1.114999,.141014) circle (1.15pt) node[above left,yshift=1pt] {$I$};
+ \fill (-1.466652,-.124935) circle (1.15pt) node[below right,yshift=-1pt] {$J$};
+ \node[sea,above] at (-.57,.135) {$E_1$};
+ \node[rust,right] at (.31,-1.04) {$E_2$};
+ \node[anchor=west,text width=6.2cm,align=left] at (.92,-.21)
+ {\textbf{Two ways to be stationary}\\[6pt]
+ At $I$ the endpoints can coincide. That gives $(I,I)$. The other crossing gives $(J,J)$.};
+ \node[anchor=west,text width=6.2cm,align=left] at (.92,-1.54)
+ {The green segment shows a third pair. Its endpoints are apart, but the segment makes a right angle with both dashed tangents. Such a segment is called a \emph{common normal}.};
+\end{tikzpicture}
+\figend
+Here \emph{stationary} means that moving either endpoint a tiny amount produces no change
+in $D$ proportional to the size of the move. Smaller effects, such as a change proportional
+to the \emph{square} of that size, are allowed. A stationary pair can be a minimum, a maximum,
+or neither. For example, a change of $3h+h^2$ after a move of size $h$ has a linear term
+$3h$, whereas a change of $h^2$ alone has zero linear term. Page 4 explains the right angles.
+
+\subh{What we will prove}
+For these particular ellipses there are exactly twelve critical pairs. The challenge is to
+find ten common normals in addition to the two crossings. A picture helps us see what to look for. We will use exact inequalities to do the counting.
+
+\key{\textbf{The idea.} Look for points whose tangents have the same slope. Each ellipse then offers two possible
+normal lines. As we change the slope, the lines move. Whenever two of them swap order,
+they must coincide somewhere in between. We can count these events without solving
+for the endpoints.}
+
+\subh{How to use this guide}
+Pages 2--4 build the geometry from $u^2+v^2=1$. Pages 5--7 turn the picture into
+four functions. Pages 8--10 do the arithmetic and count the pairs. The last two pages
+give an optional proof that there is no room for a thirteenth pair.
+
+You need algebra, the Pythagorean theorem and the idea that a continuous quantity
+cannot go from positive to negative without passing through zero. No calculus is required.
+
+\topic{Building an ellipse}{Stretch a circle, then move its focus}
+The equation $u^2+v^2=1$ describes the unit circle. Think of $(u,v)$ as a point
+traveling once around it. Multiplying its horizontal coordinate by $a$ and its vertical
+coordinate by $b$, where $a>b>0$, gives
+\[
+ (x,y)=(au,bv),\qquad
+ \frac{x^2}{a^2}+\frac{y^2}{b^2}=1.
+\]
+This is an ellipse. The distances from the center to the horizontal and vertical ends are
+$a$ and $b$. They are called the \textbf{semimajor axis} and the \textbf{semiminor axis}.
+
+\figstart
+\begin{tikzpicture}
+ \begin{scope}[scale=1.07]
+  \draw[axis] (-1.32,0)--(1.43,0) node[right] {$u$};
+  \draw[axis] (0,-1.21)--(0,1.28) node[above] {$v$};
+  \draw[one] (0,0) circle (1);
+  \draw[guide] (.6,0)--(.6,.8)--(0,.8);
+  \fill (.6,.8) circle (1.8pt) node[above right] {$(3/5,4/5)$};
+  \node[below left] at (0,0) {$0$};
+  \node[below right] at (1,0) {$1$};
+ \end{scope}
+ \draw[->,muted] (2.35,0)--(3.74,0) node[midway,above,font=\small] {stretch};
+ \begin{scope}[shift={(6.55cm,0)},scale=.444]
+  \draw[axis] (-5.75,0)--(6,0) node[right] {$x$};
+  \draw[axis] (0,-3.36)--(0,3.84) node[above right] {$y$};
+  \draw[one] (0,0) ellipse (5 and 3);
+  \draw[guide] (3,0)--(3,2.4)--(0,2.4);
+  \fill (3,2.4) circle (4.5pt) node[above right] {$(3,12/5)$};
+  \node[below left] at (0,0) {$0$};
+  \node[below right] at (5,0) {$5$};
+  \node[above left] at (0,3) {$3$};
+ \end{scope}
+\end{tikzpicture}
+\figend
+\captext{A running example uses $a=5$ and $b=3$. The point $(3/5,4/5)$ is on the circle
+because $3^2+4^2=5^2$. Its image is on the ellipse by the same identity.}
+
+\subh{Where the two foci come from}
+Set $c=\sqrt{a^2-b^2}$. The two special points $(c,0)$ and $(-c,0)$ are called the
+\textbf{foci} (singular \emph{focus}). The eccentricity is $e=c/a$. To see why the foci matter,
+start with the squared distance from $(au,bv)$ to $(c,0)$. We get
+\[
+\begin{aligned}
+ (au-c)^2+b^2v^2
+ &=(au-c)^2+b^2(1-u^2)\\
+ &=(a^2-b^2)u^2-2acu+c^2+b^2\\
+ &=(a-cu)^2.
+\end{aligned}
+\]
+Since $a>c$ and $|u|\le1$, the distance is $a-cu$. Replacing $c$ by $-c$ gives $a+cu$
+for the other focus. Their sum is always $2a$.
+
+\subh{Put the right focus at the origin}
+Slide the whole ellipse left by $c$. The foci are now $(-2c,0)$ and $O=(0,0)$.
+The center is $(-c,0)$. Distances have not changed, so we have two useful formulas.
+\[
+ \boxed{P=(au-c,bv)}\qquad \boxed{|OP|=a-cu}.
+\]
+The shifted equation is $(x+c)^2/a^2+y^2/b^2=1$. The plus sign appears because adding
+$c$ to $x$ undoes the shift.
+
+\figstart
+\begin{tikzpicture}
+ \begin{scope}[scale=.385]
+  \draw[one] (-4,0) ellipse (5 and 3);
+  \draw[guide] (-9,0)--(1,0);
+  \draw[normal] (-8,0)--(-1,2.4)--(0,0);
+  \fill (-1,2.4) circle (5pt) node[above right] {$P$};
+  \fill (-8,0) circle (5pt) node[below right] {$F$};
+  \fill (0,0) circle (5pt) node[below left] {$O$};
+  \fill[muted] (-4,0) circle (3.8pt) node[below,font=\small] {center};
+ \end{scope}
+ \node[anchor=west,text width=9.55cm,align=left] at (1.35,0)
+ {\textbf{Try it with $a=5$, $b=3$.} Here $c=4$ and $e=4/5$. After the shift, the
+ marked point becomes $P=(-1,12/5)$. Its distances to $O=(0,0)$ and $F=(-8,0)$
+ are $13/5$ and $37/5$. Check them with Pythagoras and add them to get $10$.
+ We will use this same point on page 6.};
+\end{tikzpicture}
+\figend
+
+\topic{The exact construction}{Put the two ellipses on the same axes}
+Our first ellipse stays horizontal. The second is tilted around $O$. To make the tilt easy
+to calculate, use the right triangle $20^2+21^2=29^2$.
+
+\subh{A quick tool for changing axes}
+A vector is a displacement, written as a pair of numbers. A unit vector has length $1$. The \textbf{dot product} of two
+vectors is
+\[
+ (x,y)\dotp(r,s)=xr+ys.
+\]
+A vector $U$ dotted with itself gives its squared length $|U|^2$. Two nonzero vectors are perpendicular
+exactly when their dot product is zero. To see this, expand
+$|U-V|^2=|U|^2+|V|^2-2U\dotp V$ and apply the Pythagorean theorem and its converse.
+
+\figstart
+\begin{tikzpicture}
+ \draw[axis] (-1.7,0)--(2.55,0) node[right] {$x$};
+ \draw[axis] (0,-.3)--(0,2.19) node[above] {$y$};
+ \draw[guide] (1.38,1.449)--(1.38,0);
+ \node[below] at (.79,0) {$20/29$};
+ \node[right] at (1.38,.7) {$21/29$};
+ \draw[->,two] (0,0)--(1.38,1.449) node[above right] {$w$};
+ \draw[->,two] (0,0)--(-1.449,1.38) node[above left] {$k$};
+ \draw[thin] (.18,.189)--(-.009,.369)--(-.189,.18);
+ \node[below left] at (0,0) {$O$};
+ \node[anchor=west,align=left,text width=7.5cm] at (3.55,1.0)
+ {The unit vectors along the two tilted axes are
+ \[
+ w=\left(\frac{20}{29},\frac{21}{29}\right),\qquad
+ k=\left(-\frac{21}{29},\frac{20}{29}\right).
+ \]
+ Check $w\dotp w=k\dotp k=1$ and $w\dotp k=0$.};
+\end{tikzpicture}
+\figend
+A point with tilted coordinates $(\xi,\eta)$ is reached by going $\xi$ units along $w$
+and $\eta$ units along $k$. In the original axes its position is $(x,y)=\xi w+\eta k$.
+To recover $\xi$, dot this equation with $w$. The $\eta$ term disappears. Similarly,
+dotting with $k$ gives $\eta$. Thus
+\[
+ \boxed{\xi=\frac{20x+21y}{29},\qquad \eta=\frac{-21x+20y}{29}.}
+\]
+For example, a step to the right, $(1,0)$, has tilted coordinates $(20/29,-21/29)$.
+The negative sign means that part of the step points opposite to $k$.
+
+Lengths and dot products come out the same in either set of axes. For example,
+$|\xi w+\eta k|^2=\xi^2+\eta^2$ because the cross term vanishes.
+
+\subh{The numbers to use}
+\figstart
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & Long semiaxis $a$ & Short semiaxis $b$ & Focus offset $c$ & Eccentricity $c/a$\\
+\midrule
+$E_1$ & $1$ & $28/197$ & $195/197$ & $195/197$\\
+$E_2$ & $41/25$ & $123/125$ & $164/125$ & $4/5$\\
+\bottomrule
+\end{tabular*}
+\figend
+Check $b^2+c^2=a^2$ using $28^2+195^2=197^2$ and $(123,164,205)=41(3,4,5)$.
+With the shift from page 2, both ellipses have a focus at $O$. Their equations are
+\[
+ E_1:\quad\left(x+\frac{195}{197}\right)^2+
+              \left(\frac{197y}{28}\right)^2=1,\qquad
+ E_2:\quad\left(\frac{125\xi+164}{205}\right)^2+
+              \left(\frac{125\eta}{123}\right)^2=1 .
+\]
+\key{\textbf{Keep track of the axes.} For any slope $m$, one step right and $m$ steps up gives the
+direction $(1,m)$. In the tilted axes its components are $((20+21m)/29,\,(-21+20m)/29)$.
+We will use this conversion on page 7.}
+
+\topic{Tangents and critical pairs}{Why the segment must meet both tangents at right angles}
+A \textbf{tangent} is the line giving the direction of travel along a curve at a point.
+The \textbf{normal} is the line through the same point at a right angle to the tangent. We first find the direction
+of travel, then see what it does to the squared distance.
+
+\subh{From a circle tangent to an ellipse tangent}
+On the unit circle, the radius to $(u,v)$ points in direction $(u,v)$. Rotating it a quarter
+turn gives the tangent direction $(-v,u)$. Their dot product is $-uv+vu=0$.
+Stretching horizontal and vertical moves by $a$ and $b$ turns this into
+\[
+ \boxed{\text{At }P=(au-c,bv),\quad\text{a tangent vector is }T_P=(-av,bu).}
+\]
+The shift by $-c$ has no effect on a displacement. This formula is in the ellipse's own
+axes. Rotate the tangent too if you are working in the original plane.
+
+\subh{Why a tangent captures the leading part of a small move}
+Here is an algebraic way to see what the stretching argument means. Let $h$ be small,
+positive or negative. Starting at $U=(u,v)$, move to the nearby point
+\[
+ U_h=\sqrt{1-h^2}\,(u,v)+h(-v,u).
+\]
+As $h$ varies near zero this traces the circle on either side of $U$. Its squared length
+is $1$ because the two directions are perpendicular unit vectors and
+$(1-h^2)+h^2=1$. The change in the first coefficient is tiny,
+\[
+ 0\le 1-\sqrt{1-h^2}=\frac{h^2}{1+\sqrt{1-h^2}}\le h^2.
+\]
+So the part of the move proportional to $h$ is exactly $h(-v,u)$. After stretching, the
+move is $hT_P$ plus an error bounded in length by $a h^2$. This explains the tangent
+formula without requiring derivatives.
+
+\subh{Now hold one endpoint still}
+Keep $Q$ fixed. Write $\Delta P$ for the displacement of $P$, so its new position is
+$P+\Delta P$. Expanding the squares gives
+\[
+ \begin{aligned}
+ |P+\Delta P-Q|^2-|P-Q|^2
+ &=2(P-Q)\dotp\Delta P+|\Delta P|^2.
+ \end{aligned}
+\]
+The last term is of size $h^2$. In the first term, only $hT_P$ contributes a term proportional
+to $h$. The coefficient is $2(P-Q)\dotp T_P$. The same argument moving $Q$ gives
+$-2(P-Q)\dotp T_Q$. Both coefficients must vanish for the pair to be stationary.
+
+\key{\textbf{Our test for a critical pair.} Check $(P-Q)\dotp T_P=(P-Q)\dotp T_Q=0$.
+If $P=Q$, both vanish automatically. Otherwise the segment $PQ$ is perpendicular to
+both tangents. Equivalently, the two points have the very same normal line.}
+
+These tests cover arbitrary small moves of either point. If both move together, the two
+linear terms simply add. The extra product of the two small moves is of second order.
+Using squared distance lets us do the same algebra at an intersection, where the ordinary
+distance has a square root that can make the slope undefined.
+
+\captext{\textbf{If you know calculus.} Setting $(u,v)=(\cos t,\sin t)$ gives $P'(t)=(-av,bu)$ directly.
+The two coefficients above are the partial derivatives with respect to the two independent angles.}
+
+\topic{Two pairs at crossings}{Find the intersections without solving for them}
+Stand at the shared focus $O$ and look along a ray. The ray meets each ellipse once,
+since $O$ is inside and an ellipse is a stretched circle. If the nearer ellipse switches
+as you turn, you must have looked directly at an intersection somewhere along the way.
+
+\subh{Find how far away the ellipse is}
+Let $n$ be the unit vector along the ray. Write $w$ for the unit vector along the
+ellipse's long axis, pointing to its nearer end. The point you see is $P=\rho n$, where
+$\rho>0$ is the distance from $O$. Its local horizontal coordinate is $P\dotp w$. Page 2 gives
+\[
+ \rho=a-cu,\qquad \rho(n\dotp w)=au-c.
+\]
+Multiply the second equation by $e=c/a$ and add it to the first. The $cu$ terms cancel.
+Writing $p=b^2/a=a-c^2/a$ gives
+\[
+ \boxed{\rho(n)=\frac{p}{1+e(n\dotp w)}}.
+\]
+The number $n\dotp w$ is one component of a unit vector, so it lies between $-1$ and $1$.
+Since $e<1$, the denominator stays positive and $\rho$ varies continuously.
+
+\subh{Look right, then left}
+For $E_1$ these two rays run along its long axis. The distances are $a-c$ and $a+c$.
+For $E_2$ we have $p=369/625$, $e=4/5$ and $n\dotp w=\pm20/29$. Thus
+\[
+\begin{array}{c@{\qquad}c@{\quad}c@{\quad}c}
+ \text{Ray}&\rho_1&&\rho_2\\[3pt]
+ (1,0)&2/197&<&(369/625)/(1+16/29)=1189/3125\\[3pt]
+ (-1,0)&392/197&>&(369/625)/(1-16/29)=10701/8125 .
+\end{array}
+\]
+Going from right to left around the top gives one equality somewhere. Going around the
+bottom gives another. We have found at least two crossings.
+
+\subh{Why the tangents differ at both crossings}
+Equating the two fractions for $\rho$ gives
+\[
+ (p_1e_2 w_2-p_2e_1 w_1)\dotp n=p_2-p_1 .
+\]
+\figstart
+\begin{tikzpicture}
+ \begin{scope}[scale=1.18]
+  \draw[axis] (-1.3,0)--(1.3,0);
+  \draw[one] (0,0) circle (1);
+  \draw[two] (-.6,-1.16)--(-.6,1.16);
+  \fill (-.6,.8) circle (1.8pt);
+  \fill (-.6,-.8) circle (1.8pt);
+  \node[below,font=\footnotesize] at (0,-1.08) {schematic};
+  \node[right] at (1,-.16) {\small right};
+  \node[left] at (-1,-.18) {\small left};
+ \end{scope}
+ \node[anchor=west,text width=9.3cm,align=left] at (2.8,0)
+ {This is a line in the plane of \emph{directions} $n$. Its coefficient vector is nonzero
+ since $w_2$ has a vertical component and $w_1$ does not. A line meets a circle at most twice.
+ We have two points already, so it cuts the circle at both.};
+\end{tikzpicture}
+\figend
+To see why the tangents differ, call the vector in parentheses $V$. Turn $n$ a little,
+using the circle move on page 4. Its linear displacement is $h k$, where $k$ is a quarter
+turn of $n$. Since the line cuts the circle, its direction differs from $k$, so $V\dotp k\ne0$.
+Thus $V\dotp n$ changes by a nonzero linear term. So does $\rho_1-\rho_2$, since its
+numerator is $V\dotp n-(p_2-p_1)$ and its denominator stays positive.
+
+At the crossing, both points $\rho_i n$ have the same linear sideways move $\rho_i h k$
+but different linear moves along $n$. Their tangents cannot be parallel. This is called a
+\textbf{transverse} crossing. Neither crossing can be counted again as a common normal pair.
+
+\topic{Finding common normals}{Turn a line into a single number}
+We now need ten pairs with different endpoints. Fix the \emph{tangent} slope $m$. A vector
+along that tangent is $T=(1,m)$. If $P=(x_P,y_P)$, a point $Z=(x,y)$ lies on the normal
+through $P$ exactly when its displacement $Z-P$ is perpendicular to $T$. Thus
+\[
+ 0=T\dotp(Z-P)\quad\Longleftrightarrow\quad x+my=x_P+my_P.
+\]
+With $m$ fixed, the number on the right determines the whole line. For convenience we
+record its negative, $H=-T\dotp P$. The normal is $x+my=-H$ and meets the $x$-axis
+at $(-H,0)$. Two such normals coincide exactly when their $H$ values agree.
+
+\subh{Which points have the chosen tangent?}
+Write $(X,Y)$ for the components of $T$ in this ellipse's own axes. By page 4, the tangent
+there points along $(-av,bu)$. The two vectors are parallel precisely when
+$(-av)Y-(bu)X=0$, since the vector $(Y,-X)$ is perpendicular to $(X,Y)$. Rewrite the condition as
+\[
+ (u,v)\dotp(bX,aY)=0.
+\]
+We know $(u,v)$ is a unit vector. Turn $(bX,aY)$ through a quarter turn, divide by its
+length, and allow either sign. These are the only two possibilities,
+\[
+ S=\sqrt{b^2X^2+a^2Y^2},\qquad
+ \boxed{(u,v)=\pm\frac{(-aY,bX)}{S}.}
+\]
+Here $S>0$ since $T\ne0$. Each choice gives a different point on the ellipse.
+In the same local axes $P=(au-c,bv)$, so
+\[
+ \begin{aligned}
+ H_\pm&=-X(au-c)-Ybv\\
+ &=cX\pm\frac{(a^2-b^2)XY}{S}
+ =\boxed{cX\left(1\pm\frac{cY}{S}\right)}.
+ \end{aligned}
+\]
+
+\subh{Try the small example from page 2}
+\figstart
+\begin{tikzpicture}
+ \begin{scope}[scale=.53]
+  \draw[axis] (-9.6,0)--(2,0) node[right] {$x$};
+  \draw[one] (-4,0) ellipse (5 and 3);
+  \draw[normal] (-3.655,-3.5)--(-.505,3.5);
+  \draw[normal] (-7.495,-3.5)--(-4.345,3.5);
+  \draw[tanline] (-3,3.3)--(1,1.5);
+  \draw[tanline] (-9,-1.5)--(-5,-3.3);
+  \fill (-1,2.4) circle (4pt);
+  \node[above] at (-1.35,2.92) {$P_+$};
+  \fill (-7,-2.4) circle (4pt);
+  \node[below] at (-6.65,-2.92) {$P_-$};
+  \fill (-2.08,0) circle (3.7pt) node[below right,font=\small] {$-52/25$};
+  \fill (-5.92,0) circle (3.7pt) node[above left,font=\small] {$-148/25$};
+  \draw[fill=white] (0,0) circle (3.4pt) node[above] {$O$};
+ \end{scope}
+ \node[anchor=west,text width=7.1cm,align=left] at (2.12,0)
+ {Use $(a,b,c)=(5,3,4)$ with no rotation.
+ Choose $m=-9/20$. Then $X=1$, $Y=-9/20$ and $S=15/4$.
+ The plus choice gives $(u,v)=(3/5,4/5)$, so $P_+=(-1,12/5)$.
+ Check directly that
+ \[
+ H_+=1+\frac9{20}\frac{12}{5}=\frac{52}{25}.
+ \]
+ The other point is $P_-=(-7,-12/5)$ and $H_-=148/25$.};
+\end{tikzpicture}
+\figend
+\captext{The dashed tangents are parallel. The green normals are also parallel, but have different
+intercepts. The labels $+$ and $-$ identify points. Both $H$ values here are positive.}
+
+\key{\textbf{What to compare.} Choose the same $m$ on both ellipses. If one of the first
+ellipse's two $H$ values equals one of the second ellipse's two values, the two lines have
+the same direction and intercept. That gives the common normal we want.}
+
+\topic{The four functions}{Apply the formula to the actual ellipses}
+For each slope $m$, the first ellipse gives two numbers $A_+(m),A_-(m)$. The second
+gives $B_+(m),B_-(m)$. These are simply the four values of $H$ from page 6.
+
+\subh{First ellipse}
+Here $X=1$, $Y=m$, $a=1$, $b=28/197$ and $c=195/197$. Consequently
+\[
+ S=\sqrt{(28/197)^2+m^2}=\frac{\sqrt{28^2+(197m)^2}}{197}.
+\]
+In $H_\pm=cX(1\pm cY/S)$, the factor $cY/S$ simplifies to the function $r$ below.
+\[
+ \boxed{A_\pm(m)=\frac{195}{197}(1\pm r),\qquad
+ r=\frac{195m}{\sqrt{28^2+(197m)^2}}.}
+\]
+
+As a check, put $m=0$. The two horizontal tangents are at the top and bottom of $E_1$.
+Their normals are the same vertical line $x=-195/197$, just as $A_+=A_-=195/197$ predicts.
+
+\subh{Second ellipse}
+The same direction $(1,m)$ has different components in the tilted axes. Page 3 gives
+\[
+ X=\frac{20+21m}{29},\qquad Y=\frac{20m-21}{29}.
+\]
+Write $(a,b,c)=\frac{41}{125}(5,3,4)$. The common factor cancels in the ratio
+\[
+ \frac{cY}{S}=\frac{4Y}{\sqrt{9X^2+25Y^2}}.
+\]
+Substituting $X,Y$ cancels the $29$ here as well. We call this ratio $s$ and put $U=cX$.
+\[
+ \boxed{\begin{aligned}
+ B_\pm(m)&=U(1\pm s),\qquad U=\frac{164(20+21m)}{3625},\\
+ s&=\frac{4(20m-21)}
+ {\sqrt{9(20+21m)^2+25(20m-21)^2}}.
+ \end{aligned}}
+\]
+
+\subh{What we are looking for}
+For example, suppose $A_+(m)=B_-(m)$. The plus point on the first ellipse and the
+minus point on the second then have the same normal line $x+my=-A_+(m)$. That is
+one critical pair. We can choose either sign independently on each ellipse, so there are
+four differences to examine,
+\[
+ A_+-B_-,\qquad A_+-B_+,\qquad A_--B_+,\qquad A_--B_- .
+\]
+All four are continuous. The first radical is always positive. For the second to be zero,
+both $20+21m$ and $20m-21$ would have to vanish, which is impossible.
+
+\key{\textbf{How to find a pair without knowing its coordinates.} Pick any one difference. If
+it is positive at one slope and negative at another, it has a zero strictly between them.
+This is the intermediate value theorem. Each such zero means that the two selected
+normals coincide.}
+
+\textbf{A sign to watch.} In $B_-=U(1-s)$, if $s$ is negative then $1-s=1+|s|$.
+When $U>0$, this makes the minus choice larger. This happens in both calculations on page 8.
+
+\topic{The arithmetic}{The only two slopes that need square roots}
+Our main target is $A_+-B_-$. We want it positive at $m=3/10$ and negative at
+$m=3/5$. There is room to spare, so we only bound the radicals. Every terminating
+decimal below denotes an exact fraction, for example $0.89=89/100$.
+
+For both calculations we use $0.989<195/197<0.990$. Check this once by multiplying
+all three terms by $197$.
+
+\subh{First test \enspace $m=0.3=3/10$}
+In $r$, multiply the numerator and denominator by $10$. In $s$, use
+$20+21m=263/10$ and $20m-21=-15$, so the numerator of $-s$ is $60$. Multiplying its numerator and denominator by $10/3$
+turns the numerator into $200$ and clears the fractions inside the square root. We obtain
+\[
+ r=\frac{585}{\sqrt{280^2+591^2}}=\frac{585}{\sqrt{427681}},\quad
+ -s=\frac{200}{\sqrt{263^2+250^2}}=\frac{200}{\sqrt{131669}},\quad
+ U=\frac{164\cdot263}{36250}<1.19.
+\]
+To get a lower bound on a positive fraction, increase its denominator. To get an upper
+bound, decrease it. Two integer squares are enough here,
+\[
+\begin{aligned}
+ 654^2>427681&\quad\Longrightarrow\quad r>585/654>0.89,\\
+ 362^2<131669&\quad\Longrightarrow\quad -s<200/362<0.56.
+\end{aligned}
+\]
+Therefore
+\[
+ \begin{aligned}
+ A_+&>0.989(1+0.89)=1.86921>1.86,\\
+ B_-&<1.19(1+0.56)=1.8564<1.86.
+ \end{aligned}
+\]
+Since $U>0$ and $s<0$, we also have $B_+<B_-$. Keep the entire chain,
+\[
+ \color{sea}\boxed{m=0.3:\qquad B_+<B_-<1.86<A_+.}
+\]
+
+\subh{Second test \enspace $m=0.6=3/5$}
+This time $20+21m=163/5$ and $20m-21=-9$. Simplifying gives
+\[
+ r=\frac{585}{\sqrt{140^2+591^2}}=\frac{585}{\sqrt{368881}},\quad
+ -s=\frac{60}{\sqrt{163^2+75^2}}=\frac{60}{\sqrt{32194}},\quad
+ U=\frac{164\cdot163}{18125}>1.47.
+\]
+Squaring shows $607^2<368881<608^2$ and $32194<180^2$. Hence
+\[
+ 0.95<\frac{585}{608}<r<\frac{585}{607}<0.966,\qquad
+ -s>\frac{60}{180}=\frac13.
+\]
+Now bound $A_+$ on both sides. The lower bound will save a calculation on the next page.
+\[
+ \begin{aligned}
+ 1.91<1.92855=0.989(1+0.95)&<A_+<0.990(1+0.966)=1.94634<1.95,\\
+ B_-&>1.47(1+1/3)=1.96 .
+ \end{aligned}
+\]
+\[
+ \color{sea}\boxed{m=0.6:\qquad 1.91<A_+<1.95<B_-.}
+\]
+\textbf{One pair is already guaranteed.} The order of $A_+$ and $B_-$ reversed. There must be a common normal pair
+with tangent slope strictly between $0.3$ and $0.6$.
+
+\topic{Completing the comparisons}{Four more slopes without estimating radicals}
+Why these slopes? We want the order of the normals to switch several times. We choose
+two far-apart slopes where all comparisons are easy. In between, reflection and a simple
+increasing function let us reuse the two calculations from page 8.
+
+\subh{Two bounds that work for every slope}
+In the denominator of $r$ on page 7, keep just the $(197m)^2$ term. For $m\ne0$
+this gives $|r|\le195/197<1$. At $m=0$ we have $r=0$ anyway. Thus
+\[
+ 0<A_+<2,\qquad 0<A_-<2 .
+\]
+Likewise the denominator of $s$ is at least $5|20m-21|$. Hence $|s|\le4/5$,
+including when $20m-21=0$ and $s=0$. So $1+s$ and $1-s$ are both at least $1/5$.
+Remember that $B_\pm=U(1\pm s)$, where $U=164(20+21m)/3625$.
+
+\subh{The two ends \enspace $m=-1$ and $m=10$}
+At $m=-1$, the factor $20+21m$ is $-1$. Both $B$ values are negative while both
+$A$ values are positive. \textbf{All four differences start positive.}
+
+At $m=10$, the factor $20+21m$ is $230$, so $U=164\cdot230/3625>10$.
+Both $B$ values are at least $U/5>2$, larger than either $A$ value.
+\textbf{All four differences end negative.} This alone gives four pairs, one per difference.
+
+\subh{Reflect the first test \enspace $m=-0.3$}
+In $r$, changing $m$ to $-m$ reverses the numerator and leaves the denominator alone.
+Thus $r(-m)=-r(m)$. Adding the two formulas for $A_+$ cancels the radical,
+\[
+ A_+(-m)+A_+(m)=2\cdot\frac{195}{197}<1.98.
+\]
+We already know $A_+(0.3)>1.86$. It follows that
+\[
+ A_+(-0.3)<1.98-1.86=0.12 .
+\]
+At $-0.3$ we have $U=164\cdot137/36250>0.60$. Therefore $B_+$ and $B_-$ are
+both at least $U/5>0.12$. \textbf{Both differences involving $A_+$ are negative here.}
+
+\subh{Move right from the second test \enspace $m=1.05=21/20$}
+For $m>0$, divide the numerator and denominator of $r$ by $m$,
+\[
+ r=\frac{195}{\sqrt{(28/m)^2+197^2}}.
+\]
+Increasing $m$ shrinks the denominator. Thus $r$ and $A_+$ increase for $m>0$. The bound on page 8 gives
+$A_+(1.05)>A_+(0.6)>1.91$.
+
+Why pick $1.05$? It makes $20m-21=0$, so $s=0$. Both $B$ values become
+\[
+ B_+=B_-=U=\frac{164(20+21\cdot1.05)}{3625}=1.9024<1.91.
+\]
+\textbf{Both differences involving $A_+$ are positive here.} We now have all the signs we need.
+
+\topic{The count}{Read off ten pairs, then add the two crossings}
+Read each row from left to right. A blank means we did not need that value. Skip it when
+counting sign changes. The $+$ and $-$ in the body of the table give the sign of the
+\emph{difference}. The subscripts on $A$ and $B$ tell us which points to choose.
+\figstart
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccccccr@{}}
+\toprule
+Slope $m$ & $-1$ & $-0.3$ & $0.3$ & $0.6$ & $1.05$ & $10$ & Changes\\
+\midrule
+$A_+-B_-$ & $+$ & $-$ & $+$ & $-$ & $+$ & $-$ & $5$\\
+$A_+-B_+$ & $+$ & $-$ & $+$ & & $+$ & $-$ & $3$\\
+$A_--B_+$ & $+$ & & & & & $-$ & $1$\\
+$A_--B_-$ & $+$ & & & & & $-$ & $1$\\
+\bottomrule
+\end{tabular*}
+\figend
+\subh{Read the first row in detail}
+Each pair of neighboring signs is opposite. The continuous function $A_+-B_-$
+therefore has a zero in each of the five disjoint intervals
+\[
+ (-1,-0.3),\quad (-0.3,0.3),\quad (0.3,0.6),\quad (0.6,1.05),\quad (1.05,10).
+\]
+
+\figstart
+\begin{tikzpicture}[x=7.65cm,y=.224cm]
+ \draw[axis] (.06,0)--(1.19,0) node[right] {$m$};
+ \draw[axis] (.06,-8.5)--(.06,8.8);
+ \foreach \y in {-5,0,5}{
+  \draw[muted] (.052,\y)--(.068,\y) node[pos=0,left] {\small $\y$};
+ }
+ \node[above right,sea] at (.09,6.5) {$100(A_+-B_-)$};
+ \draw[one,line width=1.15pt] plot coordinates {
+ (0.11,-7.757705) (0.12,-5.634325) (0.13,-3.812831) (0.14,-2.264193) (0.15,-0.960060)
+ (0.16,0.126489) (0.17,1.020498) (0.18,1.744922) (0.19,2.320571) (0.20,2.766153)
+ (0.21,3.098392) (0.22,3.332171) (0.23,3.480699) (0.24,3.555672) (0.25,3.567438)
+ (0.26,3.525144) (0.27,3.436878) (0.28,3.309790) (0.29,3.150205) (0.30,2.963722)
+ (0.31,2.755302) (0.32,2.529340) (0.33,2.289737) (0.34,2.039954) (0.35,1.783066)
+ (0.36,1.521804) (0.37,1.258595) (0.38,0.995593) (0.39,0.734714) (0.40,0.477655)
+ (0.41,0.225919) (0.42,-0.019162) (0.43,-0.256416) (0.44,-0.484810) (0.45,-0.703442)
+ (0.46,-0.911523) (0.47,-1.108371) (0.48,-1.293403) (0.49,-1.466121) (0.50,-1.626108)
+ (0.51,-1.773022) (0.52,-1.906589) (0.53,-2.026597) (0.54,-2.132890) (0.55,-2.225368)
+ (0.56,-2.303976) (0.57,-2.368707) (0.58,-2.419594) (0.59,-2.456707) (0.60,-2.480152)
+ (0.61,-2.490068) (0.62,-2.486623) (0.63,-2.470010) (0.64,-2.440449) (0.65,-2.398181)
+ (0.66,-2.343468) (0.67,-2.276591) (0.68,-2.197845) (0.69,-2.107542) (0.70,-2.006006)
+ (0.71,-1.893573) (0.72,-1.770588) (0.73,-1.637405) (0.74,-1.494385) (0.75,-1.341894)
+ (0.76,-1.180304) (0.77,-1.009989) (0.78,-0.831327) (0.79,-0.644695) (0.80,-0.450472)
+ (0.81,-0.249037) (0.82,-0.040765) (0.83,0.173968) (0.84,0.394792) (0.85,0.621337)
+ (0.86,0.853241) (0.87,1.090143) (0.88,1.331692) (0.89,1.577538) (0.90,1.827340)
+ (0.91,2.080763) (0.92,2.337478) (0.93,2.597164) (0.94,2.859509) (0.95,3.124206)
+ (0.96,3.390957) (0.97,3.659474) (0.98,3.929473) (0.99,4.200682) (1.00,4.472837)
+ (1.01,4.745680) (1.02,5.018965) (1.03,5.292451) (1.04,5.565908) (1.05,5.839112)
+ (1.06,6.111851) (1.07,6.383918) (1.08,6.655114) (1.09,6.925252) (1.10,7.194148)};
+ \foreach \x/\y in {.3/2.96372,.6/-2.48015,1.05/5.83911}{
+  \draw[guide] (\x,-8)--(\x,0);
+  \draw[muted,dashed] (\x,0)--(\x,\y);
+  \fill[sea] (\x,\y) circle[radius=2.05pt];
+ }
+ \node[below] at (.3,-8) {$0.3$};
+ \node[below] at (.6,-8) {$0.6$};
+ \node[below] at (1.05,-8) {$1.05$};
+ \node[anchor=west,text width=5.55cm,align=left] at (1.29,-.5)
+ {The graph zooms in on the three middle zeros. The vertical scale is multiplied by $100$ to make the small differences visible.\\[5pt]The rightmost crossing shown gives the green segment on page 1. The sign checks prove existence independently of this drawing.};
+\end{tikzpicture}
+\figend
+
+\subh{Why the rows can be added}
+In row two, the sequence $+,-,+,+,-$ changes sign three times. The last two rows each
+give at least one change, since their end signs differ.
+
+In a single row, different intervals give different slopes. A given pair has only one
+tangent slope, so we get different pairs. Across rows, at least one subscript changes.
+Even if two rows had a zero at the very same slope, page 6 gives two \emph{different points}
+for the two choices of sign. Thus the ordered pairs would still be different.
+
+This gives at least $5+3+1+1=10$ common normal pairs. At each of the two intersections
+the tangents are different, so neither intersection was counted in the table.
+\[
+ \boxed{\text{At least }10+2=12\text{ critical pairs.}}
+\]
+
+\key{\textbf{Twelve really is possible.} Gronchi, Ba\`u and Grassi proved the planar upper bound of
+twelve for finite counts and conjectured that the true maximum was ten. Attaining the bound
+is called \emph{sharpness}. Pages 11--12 verify the upper bound for our example directly.}
+
+\captext{For the bound and conjecture see G.~F. Gronchi, G. Ba\`u and C. Grassi,
+\emph{Revisiting the computation of the critical points of the Keplerian distance} (2023), Section 7.
+\href{https://doi.org/10.1007/s10569-023-10161-4}{doi.org/10.1007/s10569-023-10161-4}.}
+
+\topic{Optional proof of the upper bound}{Why there cannot be a thirteenth pair}
+The sign table guarantees ten common normal pairs. Could there be a few more between
+our test slopes? We will put all four differences into one polynomial of degree at most
+ten. The only extra fact we need is that a nonzero polynomial of degree $n$ has at most
+$n$ roots when repeated factors are counted.
+
+For example, $(m-2)^2(m+1)$ has degree three. The root $2$ counts twice because
+$(m-2)$ occurs twice. The root $-1$ counts once. Keep this example in mind in case two
+of our four differences happen to be zero at the same slope.
+
+\subh{First check the vertical direction}
+Writing a tangent direction as $(1,m)$ misses a vertical tangent. For $T=(0,1)$, return
+to the formula on page 6,
+\[
+ H_\pm=cX\left(1\pm\frac{cY}{\sqrt{b^2X^2+a^2Y^2}}\right).
+\]
+The square of the denominator exceeds $c^2Y^2$ by $b^2(X^2+Y^2)>0$. The factor in parentheses
+is therefore positive for either sign. In the first ellipse $X=0$, so both $H$ values vanish. In the second
+$X=21/29>0$, so neither vanishes. No vertical tangent gives a match.
+
+\subh{Multiply the four differences}
+Return to $T=(1,m)$. A subscript $i$ now indicates which ellipse supplies $a,b,c,X,Y$.
+To keep the expansion short put
+\[
+ M_i=b_i^2X_i^2+a_i^2Y_i^2,\qquad
+ U_i=c_iX_i,\qquad K_i=U_i c_iY_i,\qquad V_i=\frac{K_i}{\sqrt{M_i}}.
+\]
+Here $M_i$ is the quantity \emph{under} the square root, the square of the $S$ on page 6.
+We have $A_\pm=U_1\pm V_1$ and $B_\pm=U_2\pm V_2$. Set $d=U_1-U_2$.
+Pairing opposite signs uses $(d+x)(d-x)=d^2-x^2$ twice,
+\[
+\begin{aligned}
+ F&=(A_+-B_+)(A_--B_-)(A_+-B_-)(A_--B_+)\\
+  &=\big[d^2-(V_1-V_2)^2\big]\big[d^2-(V_1+V_2)^2\big]\\
+  &=\big[d^2-V_1^2-V_2^2\big]^2-4V_1^2V_2^2 .
+\end{aligned}
+\]
+Only squares of the radicals survive. Replacing $V_i^2$ by $K_i^2/M_i$ and clearing the
+denominators gives a polynomial
+\[
+ N=M_1^2 M_2^2 F
+  =\big[M_1M_2d^2-M_2K_1^2-M_1K_2^2\big]^2-4M_1M_2K_1^2K_2^2 .
+\]
+Each $M_i$ is positive, so clearing denominators neither adds nor loses a real root.
+
+\subh{Count the powers of the slope}
+Each $X_i$ and $Y_i$ is constant or linear in $m$. Consequently $M_i$ and $K_i$ have
+degree at most two, and $d$ has degree at most one. Each term inside the square brackets
+has degree at most six. Squaring gives at most twelve, and the other term has degree at
+most $2+2+4+4=12$ as well.
+
+\key{\textbf{What remains.} Twelve would leave room for two extra common normals.
+The next page shows that $1+m^2$ is a factor of $N$. Removing it lowers the degree by
+two and keeps every real zero.}
+
+\topic{Optional proof of the upper bound}{Remove a factor and count repeated slopes}
+The length of $(1,m)$ is unchanged when we write it in the tilted axes. Thus
+$X_i^2+Y_i^2=1+m^2$ for both ellipses. Abbreviate $W=1+m^2$. Since $a_i^2=b_i^2+c_i^2$,
+\[
+ M_i=b_i^2W+c_i^2Y_i^2,\qquad
+ \boxed{K_i^2=U_i^2c_i^2Y_i^2=U_i^2(M_i-b_i^2 W).}
+\]
+
+\subh{Find the factor without expanding everything}
+In the formula for $N$ on page 11, replace each $K_i^2$ using the boxed identity.
+Every term that uses $-b_i^2W$ at least once already contains a factor $W$.
+So we need only check the terms that always use $M_i$ instead. Together they give
+\[
+\begin{aligned}
+ &\big[M_1M_2d^2-M_2U_1^2M_1-M_1U_2^2M_2\big]^2
+       -4M_1M_2(U_1^2M_1)(U_2^2M_2)\\
+ &\hspace{1cm}= M_1^2M_2^2\big[(d^2-U_1^2-U_2^2)^2-4U_1^2U_2^2\big]=0,
+\end{aligned}
+\]
+because $d=U_1-U_2$ makes $d^2-U_1^2-U_2^2=-2U_1U_2$.
+Thus $W$ divides $N$. We have proved that
+\[
+ G(m)=\frac{N(m)}{1+m^2}=\frac{M_1^2M_2^2}{1+m^2}F(m)
+\]
+is a polynomial of degree at most ten. The multiplier of $F$ is positive. Also $G$ is not
+the zero polynomial, since all four factors of $F$ are positive at $m=-1$.
+
+\subh{What if several pairs share a slope?}
+Suppose $k$ rows vanish at the same slope $m_0$. We claim that $(m-m_0)^k$ divides
+$G$. For each vanishing row $f$, the quotient
+\[
+ \frac{f(m)}{m-m_0}=\frac{f(m)-f(m_0)}{m-m_0}
+\]
+stays bounded as $m$ approaches $m_0$. If you know derivatives, this follows immediately
+because $f$ has a finite derivative. Here is the algebra behind the claim.
+
+For a polynomial $p$, $p(m)-p(m_0)$ is divisible by $m-m_0$. For $\sqrt{M_i}$, use
+\[
+ \sqrt{M_i(m)}-\sqrt{M_i(m_0)}
+ =\frac{M_i(m)-M_i(m_0)}{\sqrt{M_i(m)}+\sqrt{M_i(m_0)}} .
+\]
+The denominator approaches a positive number. For reciprocals use $1/u-1/v=(v-u)/(uv)$.
+For products use $uv-u_0v_0=u(v-v_0)+v_0(u-u_0)$. These identities cover every
+operation in a row, so its difference quotient stays bounded.
+
+Divide each of the $k$ vanishing factors of $F$ by $m-m_0$. All remaining factors are
+continuous. Therefore $G(m)/(m-m_0)^k$ stays bounded too. A polynomial with fewer
+than $k$ copies of this factor would give an unbounded quotient. This proves the claim.
+
+\key{\textbf{Final count.} Each common normal pair contributes at least one to the root count, even when
+slopes repeat. There are at most ten such pairs, and page 10 found ten. Page 5 proved there are
+exactly two more pairs at intersections. The total is exactly twelve.}
+
+\captext{This guide accompanies Jingrui Duan's manuscript. Anthropic's Claude proposed the example
+and an initial proof. OpenAI Codex developed the tangent-direction argument and prepared this guide.}
+\end{document}
