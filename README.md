@@ -1,6 +1,6 @@
 # Sharpness of the twelve-critical-point bound for the planar Keplerian distance
 
-**Jingrui Duan** · [Read the paper](Duan-Keplerian-distance.pdf) · [LaTeX source](main.tex) · [Check the arithmetic](check.py)
+[Read the paper](Duan-Keplerian-distance.pdf) · [LaTeX source](main.tex) · [Check the arithmetic](check.py)
 
 Two points move independently, one on each of two ellipses in the same plane. The ellipses share a focus. How many pairs of positions can make the squared distance stationary with respect to both motions?
 
@@ -47,5 +47,3 @@ The script checks the inequalities and sign counts. The paper explains why they 
 ## Contributions and citation
 
 Anthropic’s Claude proposed the example and produced an initial proof and draft. OpenAI Codex developed the tangent-direction proof, including the nondegeneracy argument, and prepared the manuscript text, figure, verification code and explanatory notes.
-
-Please cite Jingrui Duan, *Sharpness of the twelve-critical-point bound for the planar Keplerian distance*, with the version and persistent link for the copy used. For the original upper bound and conjecture, cite [Gronchi, Baù and Grassi (2023)](https://doi.org/10.1007/s10569-023-10161-4).
